@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطعم سومر - المنيو</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#faf6f0;color:#2b2b2b;padding-bottom:90px}
+header{background:#8b1e1e;color:#fff;text-align:center;padding:22px 12px}header h1{margin:0;font-size:26px}header p{margin:6px 0 0;opacity:.85;font-size:14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:0;box-shadow:0 1px 4px #0002}
+nav a{white-space:nowrap;padding:7px 14px;border-radius:20px;background:#f1e4d3;color:#8b1e1e;text-decoration:none;font-size:14px}
+h2{margin:18px 12px 6px;color:#8b1e1e}
+.item{display:flex;align-items:center;gap:12px;background:#fff;margin:8px 12px;padding:12px;border-radius:12px;box-shadow:0 1px 3px #0001}
+.ic{font-size:38px;width:56px;height:56px;border-radius:12px;background:#f7ece0;display:flex;align-items:center;justify-content:center}
+.inf{flex:1}.inf b{display:block}.inf small{color:#777}.pr{color:#8b1e1e;font-weight:bold;margin-top:3px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border-radius:50%;border:0;background:#8b1e1e;color:#fff;font-size:18px}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#25d366;color:#fff;text-align:center;padding:16px;font-size:17px;font-weight:bold;display:none;cursor:pointer}
+</style></head><body>
+<div style="background:#ffd54f;color:#000;text-align:center;padding:8px;font-weight:bold;font-size:14px">⚠️ تجريبي: أصناف وأسعار وهمية وليست أسعار المطعم الحقيقية</div><header><h1>🌊 مطعم سومر</h1><p>الكورنيش الجنوبي · اللاذقية</p></header>
+<nav id="nav"></nav><div id="m"></div><p style="text-align:center;color:#888;padding:20px">نسخة تجريبية: الأصناف والأسعار وهمية</p><div id="bar" onclick="send()"></div>
+<script>
+const PHONE="963900000000"; // رقم واتساب المطعم (يتغير لكل زبون)
+const CUR="$"; // بدّل العملة حسب البلد
+const data={"🍳 فطور سومر":[["🍳","فطور بلدي كامل","فول، حمص، بيض، جبنة، زيتون",4],["🥚","عجة بالبندورة","مع خبز",2.5],["🥙","صحن فول بزيت الزيتون","",1.5]],
+"🐟 أسماك ومأكولات بحرية":[["🐟","سمك دنيس مشوي","سعر الحبة",9],["🦐","صحن قريدس مقلي","",10],["🍤","كاليماري مقلي","",8]],
+"🍢 مشاوي":[["🍢","شيش طاووق","مع ثوم وبطاطا",6],["🥩","كباب لحمة","٦ أقراص",8],["🍗","نص فروج مشوي","",5.5]],
+"🍽️ مأكولات شرقية وغربية":[["🥗","فتوش","",2.5],["🍝","باستا بالدجاج والكريمة","",5],["🍔","برغر لحمة","مع بطاطا",5],["🥤","عصير ليمون بالنعنع","",2]]};
+const cart={};let id=0;const nav=document.getElementById("nav"),m=document.getElementById("m");
+for(const c in data){const s="c"+(id++);nav.innerHTML+=`<a href="#${s}">${c}</a>`;m.innerHTML+=`<h2 id="${s}">${c}</h2>`;
+data[c].forEach(i=>{const k=i[1];m.innerHTML+=`<div class="item"><div class="ic">${i[0]}</div><div class="inf"><b>${k}</b><small>${i[2]}</small><div class="pr">${i[3].toLocaleString("ar")} ${CUR}</div></div><div class="qty"><button onclick="ch('${k}',${i[3]},-1)">−</button><span id="q_${k}">٠</span><button onclick="ch('${k}',${i[3]},1)">+</button></div></div>`})}
+function ch(k,p,d){cart[k]=cart[k]||{p,n:0};cart[k].n=Math.max(0,cart[k].n+d);document.getElementById("q_"+k).textContent=cart[k].n.toLocaleString("ar");
+let t=0,c=0;for(const x in cart){t+=cart[x].n*cart[x].p;c+=cart[x].n}const b=document.getElementById("bar");b.style.display=c?"block":"none";b.textContent=`أرسل الطلب عبر واتساب (${c.toLocaleString("ar")}) · ${t.toLocaleString("ar")} ${CUR}`}
+function send(){let t=0,s="مرحباً، بدي أطلب:\n";for(const x in cart)if(cart[x].n){s+=`• ${x} × ${cart[x].n}\n`;t+=cart[x].n*cart[x].p}
+s+=`\nالمجموع: ${t} ${CUR}\nالاسم:\nالعنوان:`;location.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(s)}
+</script></body></html>
